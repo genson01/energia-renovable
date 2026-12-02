@@ -86,5 +86,6 @@
   --dur-media: 420ms;
   --dur-lenta: 900ms;
 
-  --header-alto: 4.5rem;
+  --maqueta-alto: 1.75rem;  /* franja de aviso; al publicar el sitio oficial, 0rem y quitar .maqueta */
+  --header-alto: calc(4.5rem + var(--maqueta-alto));
 }

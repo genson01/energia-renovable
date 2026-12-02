@@ -31,7 +31,7 @@
   position: relative;
   scroll-margin-top: calc(-1 * var(--header-alto));
   min-height: 100svh;
-  padding-top: calc(var(--header-alto) + var(--e-7));
+  padding-top: calc(var(--header-alto) + var(--e-4));
   display: flex; flex-direction: column;
   overflow: hidden;
   background:
@@ -71,7 +71,7 @@
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--e-5);
   align-items: center;
-  padding-block: var(--e-6) var(--e-8);
+  padding-block: var(--e-5) var(--e-7);
 }
 .hero__texto { grid-column: 1 / span 7; }
 .hero__kicker { color: var(--crema-suave); margin-bottom: var(--e-5); }
@@ -95,28 +95,6 @@
 .hero__titulo  { --retraso: 80ms; }
 .hero__bajada  { --retraso: 180ms; }
 .hero__acciones{ --retraso: 280ms; }
-.marco--hero   { --retraso: 220ms; }
-
-.marco--hero {
-  grid-column: 9 / -1;
-  aspect-ratio: 4 / 5;
-  overflow: visible;                         /* deja ver la cota lateral */
-  background-color: rgba(30, 34, 38, .7);
-  backdrop-filter: blur(2px);
-  border: 1px solid var(--linea-oscura);
-}
-.marco--hero .marco__vacio { border-radius: inherit; overflow: hidden; }
-.marco--hero > img { border-radius: inherit; }
-
-/* Línea de cota a la izquierda del marco, como en un plano */
-.marco__cota--v {
-  position: absolute; top: 0; bottom: 0; left: -1.25rem; width: 9px;
-  border-block: 1px solid rgba(242, 239, 232, .3);
-}
-.marco__cota--v::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 4px;
-  border-left: 1px solid rgba(242, 239, 232, .3);
-}
 
 /* Tres caminos (Hogar / Empresa / Campo) */
 .hero__caminos {
@@ -145,12 +123,6 @@
 
 @media (max-width: 960px) {
   .hero__texto { grid-column: 1 / -1; }
-  .marco--hero {
-    grid-column: 1 / -1;
-    margin-top: var(--e-7);
-    aspect-ratio: 16 / 11;
-    margin-left: 1.25rem;
-  }
   .hero__foto { width: 100%; opacity: .28; }
 }
 @media (max-width: 640px) {
@@ -292,12 +264,11 @@
   grid-auto-rows: minmax(11rem, 14vw);
   gap: var(--e-4);
 }
-/* Composición: una obra protagonista + una vertical arriba, tres iguales abajo */
+/* Composición: una obra protagonista + dos apiladas a la derecha */
 .marco--obra { display: flex; }
 .marco--obra .marco__vacio { padding-bottom: 5.5rem; } /* deja lugar a la ficha */
 .obra--a { grid-column: span 4; grid-row: span 2; }
-.obra--b { grid-column: span 2; grid-row: span 2; }
-.obra--c, .obra--d, .obra--e { grid-column: span 2; grid-row: span 1; }
+.obra--b, .obra--c { grid-column: span 2; grid-row: span 1; }
 
 .obra__ficha {
   position: absolute; left: var(--e-3); right: var(--e-3); bottom: var(--e-3);
@@ -319,11 +290,9 @@
 @media (max-width: 960px) {
   .obras { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; }
   .obra--a { grid-column: span 2; grid-row: span 2; }
-  .obra--b, .obra--c, .obra--d { grid-column: span 1; grid-row: span 1; }
-  .obra--e { grid-column: span 1; grid-row: span 1; }
+  .obra--b, .obra--c { grid-column: span 1; grid-row: span 1; }
   .obra__ficha span:last-child { display: none; }
-  .marco--obra .marco__vacio { padding-bottom: 3.5rem; }
-  .obra--b .marco__nota, .obra--c .marco__nota, .obra--d .marco__nota, .obra--e .marco__nota { display: none; }
+  .marco--obra .marco__vacio { padding-bottom: 5rem; }
 }
 
 /* ======================================================= ARMÁ TU PROYECTO */

@@ -57,3 +57,7 @@ Regla: el amarillo nunca se usa como texto sobre fondo claro (no tiene contraste
 - **Chat (en pausa)**: escrito pero no cargado por `index.html`, por decisión del responsable. Base local + Gemini opcional por Google Apps Script (`servidor/apps-script/LEEME.md`), para no exponer la clave.
 - **Textos**: se quitó "desde el relevamiento… puesta en marcha" y "en la región" por no estar confirmados.
 - **Datos**: footer y JSON-LD se completan desde `data/empresa.js`; el HTML conserva respaldo sin JS.
+
+## 2026-12-02 — Retoques para enviar la maqueta
+- Se quitó el marco vacío del hero (ya está la foto de fondo) y Obras pasó de cinco a tres marcos.
+- Franja superior "Maqueta de propuesta" (`.maqueta`, alto en `--maqueta-alto`). Se quita en el sitio oficial.

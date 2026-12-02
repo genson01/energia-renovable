@@ -50,7 +50,7 @@ agregar como primer hijo:
 <img src="assets/img/proyectos/obra-01.webp" alt="Descripción real de lo que se ve" width="1600" height="1200" loading="lazy">
 ```
 
-El estado "Foto pendiente" se oculta solo (CSS `:has(> img)`). La foto del hero **no** lleva `loading="lazy"`.
+El texto del marco vacío se oculta solo (CSS `:has(> img)`).
 Exportar fotos en `.webp`, ~1600 px de lado mayor, calidad 80.
 
 **Cambiar un color de marca:** `css/tokens.css`. No escribir colores sueltos en otros archivos.
