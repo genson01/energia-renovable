@@ -3,7 +3,8 @@
    --------------------------------------------------------------------------
    Todo dato de contacto o comercial vive acá. El HTML y el JS lo leen desde
    window.AGROSOLAR, así que para cambiar un teléfono o un mensaje de WhatsApp
-   se edita SOLO este archivo.
+   se edita SOLO este archivo. (Los valores escritos en index.html son el
+   respaldo para quien navega sin JavaScript.)
 
    Cada dato indica de dónde salió:
      "web"       → publicado en agrosol.ar (revisado 01/12/2026)
@@ -25,6 +26,8 @@ window.AGROSOLAR = {
     telefonoHref: "+542494514349",
     // fuente: web
     email: "agrosolartandil@gmail.com",
+    localidad: "Tandil",
+    provincia: "Buenos Aires",
     // fuente: web — el texto original es "PAVON, TANDIL". Falta la dirección exacta.
     direccion: "Pavón, Tandil",
     mapaUrl: "https://www.google.com/maps/search/?api=1&query=Pav%C3%B3n%2C+Tandil",
@@ -35,6 +38,7 @@ window.AGROSOLAR = {
   redes: {
     // fuente: web/instagram (en la web actual este enlace está roto: "whttps://")
     instagram: "https://www.instagram.com/agrosolartandil/",
+    instagramVisible: "@agrosolartandil",
     // PENDIENTE: no encontramos una página de Facebook oficial
     facebook: null,
   },
@@ -51,4 +55,18 @@ window.AGROSOLAR = {
     distribucion: "Hola Agrosolar, quisiera consultar por la distribución de productos.",
     proyectos: "Hola Agrosolar, vi sus proyectos en la web y quisiera consultar por uno similar.",
   },
+
+  /* PRESUPUESTO: PENDIENTE. Mientras haya null, el formulario NO muestra números.
+     Con horasSolPico y factorRendimiento muestra una potencia orientativa;
+     con precioPorKwp (mínimo y máximo) suma un rango de precio. */
+  presupuesto: {
+    horasSolPico: null,       // horas por día, promedio anual de la zona
+    factorRendimiento: null,  // entre 0 y 1 (descuenta pérdidas)
+    precioPorKwp: null,       // [mínimo, máximo], instalado
+    moneda: "USD",
+  },
+
+  /* CHAT (en pausa, la página no lo carga): URL del script de Google (ver servidor/apps-script/LEEME.md).
+     Con null, el chat responde solo con data/conocimiento.js. */
+  chat: { endpoint: null },
 };

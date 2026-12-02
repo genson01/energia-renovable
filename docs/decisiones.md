@@ -27,8 +27,7 @@ Regla: el amarillo nunca se usa como texto sobre fondo claro (no tiene contraste
 
 ### Recursos gráficos
 - **Triángulo del logo** como viñeta (`.triangulo`).
-- **Arco del sol** en el hero: avanza con el scroll (06 → ~15 h). Comunica "generación durante el día".
-  Se oculta en celulares (queda fuera de cuadro) y queda fijo con movimiento reducido.
+- **Arco del sol**: estaba en el hero; desde el 2026-12-02 vive en la intro (ver abajo).
 - **Diagrama de bombeo**: explica el sistema en 4 partes; cada paso resalta su parte.
   Rotulado "esquema ilustrativo" para no confundirlo con una obra real.
 - **Marcos con trama técnica** para las fotos pendientes: el prototipo se ve terminado sin usar fotos de stock.
@@ -43,13 +42,18 @@ Regla: el amarillo nunca se usa como texto sobre fondo claro (no tiene contraste
 - `data/empresa.js` es `.js` y no `.json` para que funcione con doble clic (los navegadores bloquean `fetch` en `file://`).
 - Migración a Astro prevista cuando sumemos páginas por servicio (SEO local) y el simulador.
 
-### Sección "Armá tu proyecto"
-Muestra los 5 pasos previstos con el distintivo "En desarrollo". El único botón activo lleva a
-WhatsApp, así no hay interacciones falsas.
-
 ## 2026-12-02 — Foto traslúcida en el hero
 - `assets/img/hero-techo.jpg`: techo con paneles, de fondo (`.hero__foto`), a pedido del responsable del proyecto.
 - Origen: Pexels 6961088, una de las fotos de stock que hoy usa agrosol.ar. **No es una obra de Agrosolar**:
   por eso va sin los operarios (recorte), con `alt=""` y con el aviso "imagen de portada ilustrativa" en el pie.
 - Es la única excepción a "sin fotos de stock"; los marcos de obras siguen reservados para fotos reales.
   Reemplazarla por una obra propia cuando haya autorización (y quitar el aviso).
+
+## 2026-12-02 — Intro y formulario (chat en pausa)
+- **Intro "Un día de sol"**: reemplaza al arco del hero, que salía de pantalla sin llegar a verse. La casa en "Λ" es el
+  triángulo del logo. No se muestra con movimiento reducido ni sin JS, y se puede saltar.
+- **Formulario**: cinco pasos, sin guardar datos; el resumen sale por WhatsApp, email o impresión. Preguntas provisorias.
+- **Presupuestos**: el cálculo existe pero está apagado (`presupuesto` en `data/empresa.js`) hasta tener valores de la empresa.
+- **Chat (en pausa)**: escrito pero no cargado por `index.html`, por decisión del responsable. Base local + Gemini opcional por Google Apps Script (`servidor/apps-script/LEEME.md`), para no exponer la clave.
+- **Textos**: se quitó "desde el relevamiento… puesta en marcha" y "en la región" por no estar confirmados.
+- **Datos**: footer y JSON-LD se completan desde `data/empresa.js`; el HTML conserva respaldo sin JS.

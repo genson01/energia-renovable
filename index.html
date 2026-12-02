@@ -24,23 +24,13 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/formulario.css">
 
   <!-- Marca la página como "con JS" antes de pintar, para animar sin parpadeos -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Datos estructurados: solo información publicada por la empresa -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Agrosolar Energías Renovables",
-    "description": "Generación fotovoltaica, sistemas on-grid e híbridos, bombeo solar y distribución de productos.",
-    "email": "agrosolartandil@gmail.com",
-    "telephone": "+54 249 451-4349",
-    "address": { "@type": "PostalAddress", "addressLocality": "Tandil", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
-    "sameAs": ["https://www.instagram.com/agrosolartandil/"]
-  }
-  </script>
+  <!-- Los datos estructurados (JSON-LD) los genera js/main.js desde data/empresa.js -->
 </head>
 
 <body>
@@ -80,34 +70,77 @@
 
   <main id="contenido">
 
+    <!-- ===================================================== INTRO
+         Solo se muestra con JS y si no se pidió "reducir movimiento". Lógica: js/intro.js -->
+    <section class="intro" aria-label="Bienvenida" data-intro>
+      <div class="intro__escena">
+        <svg class="intro__svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-noche" x2="0" y2="1"><stop offset="0" class="ic-grafito"/><stop offset="1" class="ic-noche"/></linearGradient>
+            <linearGradient id="g-alba" x2="0" y2="1"><stop offset=".2" class="ic-pizarra"/><stop offset="1" class="ic-alba"/></linearGradient>
+            <linearGradient id="g-dia" x2="0" y2="1"><stop offset="0" class="ic-azul"/><stop offset="1" class="ic-claro"/></linearGradient>
+            <radialGradient id="g-sol"><stop offset="0" stop-color="#FEC917" stop-opacity=".6"/><stop offset="1" stop-color="#FEC917" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="-400" width="2000" height="700" fill="url(#g-noche)"/>
+          <g data-estrellas></g>
+          <rect x="-400" width="2000" height="700" fill="url(#g-alba)" data-alba/>
+          <rect x="-400" width="2000" height="700" fill="url(#g-dia)" data-dia/>
+          <path class="intro__arco" data-intro-arco/>
+          <g data-intro-sol><circle r="110" fill="url(#g-sol)"/><circle class="intro__sol-anillo" r="46"/><circle class="intro__sol" r="30"/></g>
+          <path class="intro__sierra-lejos" d="M-400 470 C-200 420 0 400 160 430 S420 470 560 440 S860 380 1010 420 S1400 470 1600 430 V700 H-400 Z"/>
+          <path class="intro__suelo" d="M-400 500 H1600 V700 H-400 Z"/>
+
+          <!-- Empresa -->
+          <g class="intro__edificio">
+            <path d="M150 500 V420 L250 385 L350 420 V500 Z"/>
+            <path class="intro__panel" d="M166 410 L245 382 L245 375 L162 404 Z"/>
+            <g data-luz="0.36"><rect x="172" y="440" width="30" height="20"/><rect x="216" y="440" width="30" height="20"/><rect x="300" y="450" width="30" height="50"/></g>
+          </g>
+          <!-- Campo: paneles y tanque -->
+          <g class="intro__edificio">
+            <path d="M872 500 V468 H878 V500 Z M930 500 V450 H936 V500 Z"/>
+            <path class="intro__panel" d="M852 478 L950 436 L958 450 L862 492 Z"/>
+            <path d="M1012 500 V440 H1018 V500 Z M1072 500 V440 H1078 V500 Z"/>
+            <rect x="1004" y="380" width="82" height="62" rx="5"/>
+            <g class="intro__agua" data-luz="0.44"><rect x="1010" y="402" width="70" height="35" rx="3"/></g>
+          </g>
+
+          <!-- Casa en Λ: la fachada es el triángulo del logo -->
+          <g data-casa>
+            <g transform="translate(600 500) scale(2.45) translate(-368.5 -116)">
+              <path class="intro__fachada" d="M369 3 L312 118 H425 Z"/>
+              <path class="intro__celda" d="M369 8 L390 51 L382.5 72 Q380 79 373 77 L340 66 Z" data-celda="0.46" style="--c:var(--sol)"/>
+              <path class="intro__celda" d="M391.5 54 L411.5 95 L389 86.5 Q382.5 84 385 77 Z" data-celda="0.36" style="--c:var(--pizarra)"/>
+              <path class="intro__celda" d="M339 69 L370 80 Q378 83 375.5 90 L366 116 H316 Z" data-celda="0.18" style="--c:var(--azul)"/>
+              <path class="intro__celda" d="M421 116 H369.5 L377.5 93 Q380 85.5 387 88 L413 97.5 Z" data-celda="0.27" style="--c:var(--azul-hondo)"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="intro__textos contenedor">
+          <p class="etiqueta intro__hora" aria-hidden="true"><span class="triangulo"></span><span data-hora>06:00</span></p>
+          <div class="intro__frases">
+            <div class="intro__frase" data-frase="0,.16"><p class="intro__titulo">Te damos la bienvenida.</p><p>Bajá para que salga el sol.</p></div>
+            <div class="intro__frase" data-frase=".18,.38"><p class="intro__titulo">Amanece.</p><p>Los paneles empiezan a generar.</p></div>
+            <div class="intro__frase" data-frase=".4,.6"><p class="intro__titulo">Tu casa, tu empresa, tu campo.</p><p>Energía durante las horas de sol.</p></div>
+            <div class="intro__frase" data-frase=".62,.84"><p class="intro__titulo">Y cuando el sol baja, respaldo.</p><p>Los sistemas híbridos suman baterías.</p></div>
+          </div>
+          <a class="intro__saltar" href="#inicio">Saltar intro</a>
+        </div>
+        <div class="intro__fundido" data-fundido></div>
+      </div>
+    </section>
+
     <!-- ===================================================== HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo" data-hero>
 
       <!-- Foto traslúcida de fondo, ilustrativa (origen: ver docs/decisiones.md) -->
       <img class="hero__foto" src="assets/img/hero-techo.jpg" alt="" width="1405" height="1580">
 
-      <!-- Arco del sol: recorre el día a medida que se baja por la página -->
+      <!-- Sierras de fondo -->
       <svg class="hero__cielo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="g-sol" r="0.5">
-            <stop offset="0" stop-color="#FEC917" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#FEC917" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <path class="cielo__arco" d="M640 580 A255 450 0 0 1 1150 580" data-arco/>
-        <path class="cielo__estela" d="M640 580 A255 450 0 0 1 1150 580" pathLength="1" data-estela/>
-        <g class="cielo__horas">
-          <text x="702" y="262" text-anchor="end">09:00</text>
-          <text x="895" y="112" text-anchor="middle">12:00</text>
-          <text x="1088" y="262">15:00</text>
-        </g>
         <path class="cielo__sierras" d="M0 612 C120 584 210 560 330 572 S540 618 700 590 S960 548 1200 600 L1200 700 L0 700 Z"/>
         <line class="cielo__horizonte" x1="0" y1="580" x2="1200" y2="580"/>
-        <g class="cielo__sol" data-sol>
-          <circle r="90" fill="url(#g-sol)"/>
-          <circle class="cielo__sol-anillo" r="34"/>
-          <circle class="cielo__sol-nucleo" r="20"/>
-        </g>
       </svg>
 
       <div class="hero__grilla contenedor">
@@ -202,8 +235,7 @@
             <p class="etiqueta solucion__num">02 · Empresa e industria</p>
             <h3 class="solucion__titulo">Generación fotovoltaica para comercios e industria</h3>
             <p class="solucion__texto">
-              Proyectos dimensionados según el consumo y la operación de cada empresa,
-              desde el relevamiento técnico hasta la puesta en marcha.
+              Proyectos dimensionados según el consumo y la operación de cada empresa.
             </p>
             <ul class="specs">
               <li><span class="etiqueta">Tipo</span> Fotovoltaica · On-grid · Híbrido</li>
@@ -377,9 +409,9 @@
         <header class="encabezado encabezado--fila" data-revelar>
           <div>
             <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Obras realizadas</p>
-            <h2 class="encabezado__titulo" id="obras-titulo">Proyectos reales, en la región.</h2>
+            <h2 class="encabezado__titulo" id="obras-titulo">Nuestras instalaciones.</h2>
           </div>
-          <a class="enlace-accion" href="https://www.instagram.com/agrosolartandil/" target="_blank" rel="noopener">
+          <a class="enlace-accion" href="https://www.instagram.com/agrosolartandil/" data-red="instagram" target="_blank" rel="noopener">
             Ver más en Instagram
             <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-externo"/></svg>
             <span class="sr-only">(se abre en una pestaña nueva)</span>
@@ -434,18 +466,76 @@
         </header>
 
         <div class="proyecto__panel" data-revelar>
-          <span class="estado-pendiente etiqueta">En desarrollo · próxima etapa del prototipo</span>
-          <ol class="proyecto__pasos" aria-label="Pasos previstos">
-            <li><span class="etiqueta">01</span> Tipo de proyecto</li>
-            <li><span class="etiqueta">02</span> Ubicación</li>
-            <li><span class="etiqueta">03</span> Consumo o uso del agua</li>
-            <li><span class="etiqueta">04</span> Necesidades</li>
-            <li><span class="etiqueta">05</span> Resumen y envío</li>
-          </ol>
-          <a class="btn btn--sol" href="https://wa.me/542494514349" data-wa="general">
-            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
-            Mientras tanto, consultá por WhatsApp
-          </a>
+          <noscript>
+            <a class="btn btn--sol" href="https://wa.me/542494514349">Consultá por WhatsApp</a>
+          </noscript>
+
+          <!-- Preguntas PROVISORIAS hasta que la empresa las confirme (docs/pendientes-cliente.md) -->
+          <form class="formulario" data-formulario novalidate hidden>
+            <div class="formulario__avance">
+              <p class="etiqueta" data-avance aria-live="polite">Paso 1 de 5</p>
+              <div class="formulario__barra" aria-hidden="true"><span data-barra></span></div>
+            </div>
+
+            <section class="formulario__paso" data-etapa="Tipo de proyecto">
+              <h3 tabindex="-1">¿Para qué es el proyecto?</h3>
+              <fieldset class="campo"><legend>Tipo de proyecto</legend><div class="opciones"><label class="opcion"><input type="radio" name="tipo" value="Hogar" required><span>Hogar</span></label><label class="opcion"><input type="radio" name="tipo" value="Empresa"><span>Empresa o industria</span></label><label class="opcion"><input type="radio" name="tipo" value="Bombeo"><span>Campo y bombeo</span></label></div></fieldset>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Ubicación" hidden>
+              <h3 tabindex="-1">¿Dónde está?</h3>
+              <label class="campo"><span>Localidad o partido</span><input name="localidad" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Ej.: Tandil"></label>
+              <fieldset class="campo"><legend>Zona</legend><div class="opciones"><label class="opcion"><input type="radio" name="zona" value="Urbana"><span>Urbana</span></label><label class="opcion"><input type="radio" name="zona" value="Rural"><span>Rural</span></label></div></fieldset>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Consumo o uso del agua" hidden>
+              <div data-si="Hogar Empresa">
+                <h3 tabindex="-1">¿Cuánta energía usás?</h3>
+                <fieldset class="campo"><legend>¿Hay red eléctrica?</legend><div class="opciones"><label class="opcion"><input type="radio" name="red" value="Sí"><span>Sí</span></label><label class="opcion"><input type="radio" name="red" value="No"><span>No</span></label></div></fieldset>
+                <label class="campo"><span>Consumo por mes en kWh (opcional)</span><input name="consumo" type="number" min="1" max="1000000" inputmode="numeric"><small>Figura en la factura de luz. Si viene por bimestre, dividilo por dos. Si no lo sabés, dejalo vacío.</small></label>
+              </div>
+              <div data-si="Bombeo">
+                <h3 tabindex="-1">¿Cómo vas a usar el agua?</h3>
+                <fieldset class="campo"><legend>Uso</legend><div class="opciones"><label class="opcion"><input type="radio" name="uso" value="Hacienda"><span>Hacienda</span></label><label class="opcion"><input type="radio" name="uso" value="Riego"><span>Riego</span></label><label class="opcion"><input type="radio" name="uso" value="Otro"><span>Otro</span></label></div></fieldset>
+                <fieldset class="campo"><legend>Fuente de agua</legend><div class="opciones"><label class="opcion"><input type="radio" name="fuente" value="Perforación"><span>Perforación</span></label><label class="opcion"><input type="radio" name="fuente" value="Pozo"><span>Pozo</span></label><label class="opcion"><input type="radio" name="fuente" value="Superficial"><span>Superficial</span></label><label class="opcion"><input type="radio" name="fuente" value="No sé"><span>No sé</span></label></div></fieldset>
+                <label class="campo"><span>Profundidad en metros (opcional)</span><input name="profundidad" type="number" min="0" max="1000" step="any" inputmode="decimal"></label>
+                <label class="campo"><span>Litros por día (opcional)</span><input name="litros" type="number" min="1" max="10000000" inputmode="numeric"><small>Si no los sabés, dejalos vacíos: se definen con el equipo.</small></label>
+              </div>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Necesidades" hidden>
+              <h3 tabindex="-1">¿Qué necesitás?</h3>
+              <div data-si="Hogar Empresa">
+                <fieldset class="campo"><legend>Objetivos</legend><div class="opciones"><label class="opcion"><input type="checkbox" name="objetivo" value="Bajar el consumo de red"><span>Bajar el consumo de red</span></label><label class="opcion"><input type="checkbox" name="objetivo" value="Respaldo ante cortes"><span>Respaldo ante cortes</span></label><label class="opcion"><input type="checkbox" name="objetivo" value="No tengo red eléctrica"><span>No tengo red eléctrica</span></label></div></fieldset>
+                <fieldset class="campo"><legend>Lugar para los paneles</legend><div class="opciones"><label class="opcion"><input type="radio" name="lugar" value="Techo"><span>Techo</span></label><label class="opcion"><input type="radio" name="lugar" value="Suelo"><span>Suelo</span></label><label class="opcion"><input type="radio" name="lugar" value="No sé"><span>No sé</span></label></div></fieldset>
+              </div>
+              <div data-si="Bombeo">
+                <fieldset class="campo"><legend>Situación</legend><div class="opciones"><label class="opcion"><input type="radio" name="situacion" value="Sistema nuevo"><span>Sistema nuevo</span></label><label class="opcion"><input type="radio" name="situacion" value="Reemplazar molino"><span>Reemplazar molino</span></label><label class="opcion"><input type="radio" name="situacion" value="Reemplazar bomba"><span>Reemplazar bomba</span></label></div></fieldset>
+              </div>
+              <fieldset class="campo"><legend>¿Para cuándo?</legend><div class="opciones"><label class="opcion"><input type="radio" name="plazo" value="Lo antes posible"><span>Lo antes posible</span></label><label class="opcion"><input type="radio" name="plazo" value="Próximos meses"><span>Próximos meses</span></label><label class="opcion"><input type="radio" name="plazo" value="Solo averiguo"><span>Solo averiguo</span></label></div></fieldset>
+              <label class="campo"><span>Tu nombre</span><input name="nombre" type="text" required maxlength="80" autocomplete="name"></label>
+              <label class="campo"><span>Algo más que quieras contar (opcional)</span><textarea name="comentario" rows="3" maxlength="500"></textarea></label>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Resumen y envío" hidden>
+              <h3 tabindex="-1">Solicitud de presupuesto</h3>
+              <p class="etiqueta formulario__ref" data-referencia></p>
+              <dl class="resumen" data-resumen></dl>
+              <div class="estimacion" data-estimacion hidden></div>
+              <p class="formulario__nota">Es una solicitud, no un presupuesto cerrado. Los datos no se guardan en esta web: salen solo si los enviás.</p>
+              <div class="formulario__envio">
+                <a class="btn btn--sol" data-enviar-wa target="_blank" rel="noopener"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>Enviar por WhatsApp</a>
+                <a class="btn btn--linea" data-enviar-mail>Enviar por email</a>
+                <button class="btn btn--linea" type="button" data-imprimir>Imprimir o guardar PDF</button>
+              </div>
+            </section>
+
+            <p class="formulario__error" role="alert" data-error></p>
+            <div class="formulario__nav">
+              <button class="btn btn--linea" type="button" data-atras hidden>Atrás</button>
+              <button class="btn btn--sol" type="submit" data-siguiente>Siguiente</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -492,19 +582,19 @@
       <ul class="footer__datos">
         <li>
           <span class="etiqueta">WhatsApp y teléfono</span>
-          <a href="tel:+542494514349">+54 249 451-4349</a>
+          <a href="tel:+542494514349" data-dato="telefono">+54 249 451-4349</a>
         </li>
         <li>
           <span class="etiqueta">Email</span>
-          <a href="mailto:agrosolartandil@gmail.com">agrosolartandil@gmail.com</a>
+          <a href="mailto:agrosolartandil@gmail.com" data-dato="email">agrosolartandil@gmail.com</a>
         </li>
         <li>
           <span class="etiqueta">Instagram</span>
-          <a href="https://www.instagram.com/agrosolartandil/" target="_blank" rel="noopener">@agrosolartandil<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          <a href="https://www.instagram.com/agrosolartandil/" target="_blank" rel="noopener" data-dato="instagram">@agrosolartandil<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
         </li>
         <li>
           <span class="etiqueta">Ubicación</span>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pav%C3%B3n%2C+Tandil" target="_blank" rel="noopener">Pavón, Tandil<span class="sr-only"> (abre Google Maps)</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pav%C3%B3n%2C+Tandil" target="_blank" rel="noopener" data-dato="direccion">Pavón, Tandil<span class="sr-only"> (abre Google Maps)</span></a>
         </li>
       </ul>
 
@@ -524,5 +614,7 @@
 
   <script src="data/empresa.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/formulario.js"></script>
 </body>
 </html>

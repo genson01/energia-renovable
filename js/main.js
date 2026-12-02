@@ -13,6 +13,44 @@
   const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ------------------------------------------------------------------
+     0. Datos de contacto y datos estructurados, desde data/empresa.js
+     ------------------------------------------------------------------ */
+  function prepararDatos() {
+    const c = DATOS.contacto;
+    const redes = DATOS.redes || {};
+    if (!c) return;
+    const valores = {
+      telefono:  ["tel:" + c.telefonoHref, c.telefonoVisible],
+      email:     ["mailto:" + c.email, c.email],
+      instagram: [redes.instagram, redes.instagramVisible],
+      direccion: [c.mapaUrl, c.direccion],
+    };
+    document.querySelectorAll("[data-dato]").forEach(function (a) {
+      const v = valores[a.dataset.dato];
+      if (!v || !v[0] || !v[1]) return;
+      a.href = v[0];
+      a.firstChild.nodeValue = v[1]; // conserva el texto para lectores de pantalla
+    });
+    document.querySelectorAll("[data-red]").forEach(function (a) {
+      if (redes[a.dataset.red]) a.href = redes[a.dataset.red];
+    });
+
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: DATOS.nombre,
+      description: "Generación fotovoltaica, sistemas on-grid e híbridos, bombeo solar y distribución de productos.",
+      email: c.email,
+      telephone: c.telefonoVisible,
+      address: { "@type": "PostalAddress", addressLocality: c.localidad, addressRegion: c.provincia, addressCountry: "AR" },
+      sameAs: [redes.instagram, redes.facebook].filter(Boolean),
+    });
+    document.head.appendChild(ld);
+  }
+
+  /* ------------------------------------------------------------------
      1. WhatsApp con mensaje según la sección
      El HTML trae href="https://wa.me/NUMERO" como respaldo (funciona sin JS).
      Acá le agregamos el texto inicial definido en data/empresa.js.
@@ -50,6 +88,7 @@
       menu.classList.toggle("is-abierto", abrir);
       header.classList.toggle("menu-abierto", abrir);
       document.body.classList.toggle("sin-scroll", abrir);
+      document.documentElement.classList.toggle("menu-movil-abierto", abrir);
       if (etiqueta) etiqueta.textContent = abrir ? "Cerrar menú" : "Abrir menú";
     }
 
@@ -81,10 +120,15 @@
     if (!header) return;
 
     function actualizar() {
-      header.classList.toggle("is-solido", window.scrollY > 24);
+      // El header se vuelve sólido recién al pasar la intro
+      const inicio = document.getElementById("inicio");
+      const desde = inicio ? inicio.offsetTop : 0;
+      header.classList.toggle("is-solido", window.scrollY > desde + 24);
+      document.documentElement.classList.toggle("en-intro", window.scrollY < desde - 80);
     }
     actualizar();
     window.addEventListener("scroll", actualizar, { passive: true });
+    window.addEventListener("resize", actualizar);
 
     const enlaces = document.querySelectorAll(".nav__link[href^='#']");
     if (!("IntersectionObserver" in window) || !enlaces.length) return;
@@ -130,65 +174,14 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Arco del sol en el hero
-     Al cargar, el sol "amanece". Luego avanza por el arco a medida que
-     se baja por la página: comunica "generación durante el día".
-     ------------------------------------------------------------------ */
-  function prepararSol() {
-    const hero = document.querySelector("[data-hero]");
-    const arco = document.querySelector("[data-arco]");
-    const estela = document.querySelector("[data-estela]");
-    const sol = document.querySelector("[data-sol]");
-    if (!hero || !arco || !sol || !arco.getTotalLength) return;
-
-    const largo = arco.getTotalLength();
-    const INICIO = 0.22;   // posición tras el "amanecer" (~08:30)
-    const RECORRIDO = 0.4; // cuánto avanza con el scroll del hero
-    let actual = 0;
-    let objetivo = INICIO;
-    let corriendo = false;
-
-    function ubicar(t) {
-      const p = arco.getPointAtLength(largo * t);
-      sol.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
-      if (estela) estela.style.strokeDashoffset = String(1 - t);
-    }
-
-    if (movimientoReducido.matches) { ubicar(0.42); return; }
-
-    function cuadro() {
-      actual += (objetivo - actual) * 0.08;   // suavizado
-      ubicar(actual);
-      if (Math.abs(objetivo - actual) > 0.0005) {
-        requestAnimationFrame(cuadro);
-      } else {
-        corriendo = false;
-      }
-    }
-    function animar() {
-      if (!corriendo) { corriendo = true; requestAnimationFrame(cuadro); }
-    }
-
-    function alScroll() {
-      const alto = hero.offsetHeight || 1;
-      const progreso = Math.min(Math.max(window.scrollY / alto, 0), 1);
-      objetivo = INICIO + progreso * RECORRIDO;
-      animar();
-    }
-
-    ubicar(0);
-    window.addEventListener("scroll", alScroll, { passive: true });
-    // Pequeña espera para que el amanecer se vea después de pintar la página
-    setTimeout(alScroll, 250);
-  }
-
-  /* ------------------------------------------------------------------
-     6. Diagrama de bombeo: cada paso resalta su parte del esquema
+     5. Diagrama de bombeo: cada paso resalta su parte del esquema
      ------------------------------------------------------------------ */
   function prepararDiagrama() {
     const pasos = document.querySelectorAll("[data-paso]");
     const diagrama = document.querySelector("[data-diagrama]");
     if (!pasos.length || !diagrama) return;
+
+    let fijo = null; // paso elegido con clic; el mouse solo lo cambia de paso
 
     function activar(parte) {
       pasos.forEach(function (p) {
@@ -198,28 +191,28 @@
       else diagrama.removeAttribute("data-activa");
     }
 
+    const conMouse = window.matchMedia("(hover: hover)");
     pasos.forEach(function (paso) {
       paso.addEventListener("click", function () {
-        const yaActivo = paso.getAttribute("aria-pressed") === "true";
-        activar(yaActivo ? null : paso.dataset.paso);
+        fijo = fijo === paso.dataset.paso ? null : paso.dataset.paso;
+        activar(fijo);
       });
-      // En escritorio también al pasar el mouse
       paso.addEventListener("mouseenter", function () {
-        if (window.matchMedia("(hover: hover)").matches) activar(paso.dataset.paso);
+        if (conMouse.matches) activar(paso.dataset.paso);
       });
     });
     const lista = document.querySelector("[data-pasos]");
     if (lista) {
       lista.addEventListener("mouseleave", function () {
-        if (window.matchMedia("(hover: hover)").matches) activar(null);
+        if (conMouse.matches) activar(fijo);
       });
     }
   }
 
+  prepararDatos();
   prepararWhatsApp();
   prepararMenu();
   prepararHeader();
   prepararRevelado();
-  prepararSol();
   prepararDiagrama();
 })();

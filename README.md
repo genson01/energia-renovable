@@ -20,12 +20,18 @@ y abrir <http://localhost:8000>. Funciona sin internet, porque las fuentes está
 
 ```
 index.html            Portada (una sola página por ahora)
-data/empresa.js       ⭐ Datos de contacto y mensajes de WhatsApp. ÚNICO lugar donde se editan.
+data/empresa.js       ⭐ Datos de contacto, mensajes, valores de presupuesto.
 css/tokens.css        Colores, tipografías, espaciados. Cambiar acá = cambia toda la web.
 css/base.css          Reseteo, tipografía base, foco accesible, movimiento reducido.
 css/components.css    Botones, header, menú móvil, marcos de foto, etiquetas.
 css/sections.css      Composición de cada sección.
-js/main.js            WhatsApp por sección, menú, header, animaciones, diagrama.
+css/intro.css, formulario.css   Estilos de cada módulo.
+js/main.js            Datos, WhatsApp por sección, menú, header, animaciones, diagrama.
+js/intro.js           Intro "Un día de sol" (avanza con el scroll).
+js/formulario.js      "Armá tu proyecto" y solicitud de presupuesto.
+
+EN PAUSA (no cargado por index.html): chat
+  data/conocimiento.js, js/chat.js, css/chat.css, servidor/apps-script/
 assets/fonts/         Archivo + IBM Plex Mono (licencia OFL, libres).
 assets/img/logo/      Logo original + versión negativa (texto claro) para fondos oscuros.
 assets/img/proyectos/ Acá van las fotos reales cuando estén autorizadas.
@@ -53,7 +59,7 @@ Exportar fotos en `.webp`, ~1600 px de lado mayor, calidad 80.
 
 - No se inventan datos: todo lo que se muestra viene de agrosol.ar o @agrosolartandil (ver `docs/auditoria.md`).
 - Ningún botón decorativo: todo enlace funciona o está marcado visiblemente como pendiente.
-- Sin JS, la página se ve completa (las animaciones son una mejora, no un requisito).
+- Sin JS, el contenido y los contactos funcionan; la intro y el formulario requieren JS.
 - Respeta "reducir movimiento" del sistema operativo.
 
 ## Por qué HTML/CSS/JS puro (y no Astro, todavía)

@@ -46,7 +46,7 @@
 .btn--sol:hover { background: var(--sol-hover); }
 
 /* Secundario sobre fondo oscuro */
-.btn--linea { border-color: rgba(242, 239, 232, .35); color: var(--crema); }
+.btn--linea { background: transparent; border-color: rgba(242, 239, 232, .35); color: var(--crema); }
 .btn--linea:hover { border-color: var(--crema); background: rgba(242, 239, 232, .06); }
 
 /* Acción sobre fondo papel */
