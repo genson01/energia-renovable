@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- PROTOTIPO: no indexar mientras no sea el sitio oficial autorizado -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Agrosolar · Energía solar y bombeo solar en Tandil</title>
+  <meta name="description" content="Sistemas fotovoltaicos on-grid e híbridos para hogares y empresas, y bombeo solar para el campo. Proyectos desarrollados por ingenieros y técnicos de campo en Tandil, Buenos Aires.">
+  <meta name="theme-color" content="#16191C">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Agrosolar Energías Renovables">
+  <meta property="og:title" content="Agrosolar · Energía solar y bombeo solar en Tandil">
+  <meta property="og:description" content="Sistemas fotovoltaicos para hogares y empresas, y bombeo solar para el campo.">
+  <meta property="og:locale" content="es_AR">
+
+  <link rel="icon" href="assets/img/logo/agrosolar-positivo.png">
+  <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Marca la página como "con JS" antes de pintar, para animar sin parpadeos -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Datos estructurados: solo información publicada por la empresa -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Agrosolar Energías Renovables",
+    "description": "Generación fotovoltaica, sistemas on-grid e híbridos, bombeo solar y distribución de productos.",
+    "email": "agrosolartandil@gmail.com",
+    "telephone": "+54 249 451-4349",
+    "address": { "@type": "PostalAddress", "addressLocality": "Tandil", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
+    "sameAs": ["https://www.instagram.com/agrosolartandil/"]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================================================== HEADER -->
+  <header class="header" data-header>
+    <div class="header__barra contenedor">
+      <a class="header__logo" href="#inicio" aria-label="Agrosolar Energías Renovables, ir al inicio">
+        <img src="assets/img/logo/agrosolar-negativo.png" alt="" width="734" height="320">
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Principal" data-menu>
+        <ul class="nav__lista">
+          <li><a class="nav__link" href="#soluciones">Soluciones</a></li>
+          <li><a class="nav__link" href="#bombeo">Bombeo solar</a></li>
+          <li><a class="nav__link" href="#obras">Obras</a></li>
+          <li><a class="nav__link" href="#nosotros">Nosotros</a></li>
+          <li><a class="nav__link" href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn btn--sol nav__cta-movil" href="https://wa.me/542494514349" data-wa="tecnico">
+          Hablar con un técnico
+        </a>
+      </nav>
+
+      <a class="btn btn--linea btn--chico header__cta" href="https://wa.me/542494514349" data-wa="tecnico">
+        <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+        Hablar con un técnico
+      </a>
+
+      <button class="hamburguesa" type="button" aria-controls="menu" aria-expanded="false" data-hamburguesa>
+        <span class="sr-only">Abrir menú</span>
+        <span class="hamburguesa__lineas" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================================================== HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo" data-hero>
+
+      <!-- Foto traslúcida de fondo, ilustrativa (origen: ver docs/decisiones.md) -->
+      <img class="hero__foto" src="assets/img/hero-techo.jpg" alt="" width="1405" height="1580">
+
+      <!-- Arco del sol: recorre el día a medida que se baja por la página -->
+      <svg class="hero__cielo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="g-sol" r="0.5">
+            <stop offset="0" stop-color="#FEC917" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#FEC917" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path class="cielo__arco" d="M640 580 A255 450 0 0 1 1150 580" data-arco/>
+        <path class="cielo__estela" d="M640 580 A255 450 0 0 1 1150 580" pathLength="1" data-estela/>
+        <g class="cielo__horas">
+          <text x="702" y="262" text-anchor="end">09:00</text>
+          <text x="895" y="112" text-anchor="middle">12:00</text>
+          <text x="1088" y="262">15:00</text>
+        </g>
+        <path class="cielo__sierras" d="M0 612 C120 584 210 560 330 572 S540 618 700 590 S960 548 1200 600 L1200 700 L0 700 Z"/>
+        <line class="cielo__horizonte" x1="0" y1="580" x2="1200" y2="580"/>
+        <g class="cielo__sol" data-sol>
+          <circle r="90" fill="url(#g-sol)"/>
+          <circle class="cielo__sol-anillo" r="34"/>
+          <circle class="cielo__sol-nucleo" r="20"/>
+        </g>
+      </svg>
+
+      <div class="hero__grilla contenedor">
+        <div class="hero__texto">
+          <p class="etiqueta hero__kicker" data-revelar>
+            <span class="triangulo" aria-hidden="true"></span>
+            Ingeniería solar · Tandil, Buenos Aires
+          </p>
+          <h1 class="hero__titulo" id="hero-titulo" data-revelar>
+            Energía solar para tu casa, tu empresa y <em>tu campo.</em>
+          </h1>
+          <p class="hero__bajada" data-revelar>
+            Sistemas fotovoltaicos on-grid e híbridos y equipos de bombeo solar,
+            desarrollados por ingenieros y técnicos de campo.
+          </p>
+          <div class="hero__acciones" data-revelar>
+            <a class="btn btn--sol btn--grande" href="#proyecto">
+              Armá tu proyecto solar
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+            <a class="btn btn--linea btn--grande" href="https://wa.me/542494514349" data-wa="tecnico">
+              <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+              Hablar con un técnico
+            </a>
+          </div>
+        </div>
+
+        <!-- Marco para foto de obra real (pendiente de autorización) -->
+        <figure class="marco marco--hero" data-revelar>
+          <!-- Cuando tengamos la foto:
+               <img src="assets/img/proyectos/hero.webp" alt="Descripción real de la obra" width="1200" height="1500"> -->
+          <div class="marco__vacio">
+            <span class="etiqueta">Foto de obra real</span>
+            <span class="marco__nota">Pendiente de autorización de la empresa</span>
+          </div>
+          <span class="marco__cota marco__cota--v" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <!-- Tres caminos según dónde se usa la energía -->
+      <nav class="hero__caminos contenedor" aria-label="Elegí tu tipo de proyecto">
+        <a class="camino" href="#hogar">
+          <span class="etiqueta camino__num">01</span>
+          <span class="camino__nombre">Hogar</span>
+          <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="camino" href="#empresa">
+          <span class="etiqueta camino__num">02</span>
+          <span class="camino__nombre">Empresa e industria</span>
+          <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="camino" href="#bombeo">
+          <span class="etiqueta camino__num">03</span>
+          <span class="camino__nombre">Campo y bombeo</span>
+          <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+        </a>
+      </nav>
+    </section>
+
+    <!-- ===================================================== SOLUCIONES -->
+    <section class="seccion superficie-papel" id="soluciones" aria-labelledby="soluciones-titulo">
+      <div class="contenedor">
+        <header class="encabezado" data-revelar>
+          <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Soluciones</p>
+          <h2 class="encabezado__titulo" id="soluciones-titulo">¿Dónde vas a usar la energía?</h2>
+          <p class="encabezado__bajada">
+            Cada proyecto se diseña según el lugar, el consumo y la forma de uso.
+            Elegí tu caso y te orientamos.
+          </p>
+        </header>
+
+        <div class="soluciones">
+          <article class="solucion" id="hogar" data-revelar>
+            <p class="etiqueta solucion__num">01 · Hogar</p>
+            <h3 class="solucion__titulo">Sistemas on-grid e híbridos para tu casa</h3>
+            <p class="solucion__texto">
+              Un sistema <strong>on-grid</strong> genera energía trabajando junto a la red eléctrica.
+              Uno <strong>híbrido</strong> suma baterías para tener respaldo.
+              Te ayudamos a definir cuál conviene en tu caso.
+            </p>
+            <ul class="specs">
+              <li><span class="etiqueta">Tipo</span> On-grid · Híbrido</li>
+              <li><span class="etiqueta">Para</span> Viviendas</li>
+            </ul>
+            <a class="enlace-accion" href="https://wa.me/542494514349" data-wa="hogar">
+              Consultar por mi casa
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+          </article>
+
+          <article class="solucion" id="empresa" data-revelar>
+            <p class="etiqueta solucion__num">02 · Empresa e industria</p>
+            <h3 class="solucion__titulo">Generación fotovoltaica para comercios e industria</h3>
+            <p class="solucion__texto">
+              Proyectos dimensionados según el consumo y la operación de cada empresa,
+              desde el relevamiento técnico hasta la puesta en marcha.
+            </p>
+            <ul class="specs">
+              <li><span class="etiqueta">Tipo</span> Fotovoltaica · On-grid · Híbrido</li>
+              <li><span class="etiqueta">Para</span> Comercios · Industria</li>
+            </ul>
+            <a class="enlace-accion" href="https://wa.me/542494514349" data-wa="empresa">
+              Consultar por mi empresa
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+          </article>
+
+          <article class="solucion solucion--destacada" data-revelar>
+            <p class="etiqueta solucion__num">03 · Campo</p>
+            <h3 class="solucion__titulo">Bombeo solar para el agro</h3>
+            <p class="solucion__texto">
+              Agua para hacienda o riego con la energía del sol,
+              especialmente útil en lugares alejados de la red eléctrica.
+            </p>
+            <ul class="specs">
+              <li><span class="etiqueta">Tipo</span> Bombeo solar</li>
+              <li><span class="etiqueta">Para</span> Agricultura · Industria</li>
+            </ul>
+            <a class="enlace-accion" href="#bombeo">
+              Ver cómo funciona
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <aside class="distribucion" data-revelar>
+          <div>
+            <p class="etiqueta"><span class="triangulo" aria-hidden="true"></span> Distribución de productos</p>
+            <p class="distribucion__texto">Somos distribuidores autorizados de marcas del sector.</p>
+          </div>
+          <a class="btn btn--tinta" href="https://wa.me/542494514349" data-wa="distribucion">
+            Consultar productos
+            <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== BOMBEO SOLAR -->
+    <section class="seccion bombeo" id="bombeo" aria-labelledby="bombeo-titulo">
+      <div class="contenedor bombeo__grilla">
+        <div class="bombeo__texto">
+          <header class="encabezado" data-revelar>
+            <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Bombeo solar</p>
+            <h2 class="encabezado__titulo" id="bombeo-titulo">Agua donde no llega la red.</h2>
+            <p class="encabezado__bajada">
+              Los paneles alimentan la bomba durante las horas de sol y el agua se
+              acumula en un tanque para usarla cuando se necesita.
+            </p>
+          </header>
+
+          <ol class="pasos" data-pasos data-revelar>
+            <li>
+              <button class="paso" type="button" data-paso="paneles" aria-pressed="false">
+                <span class="etiqueta paso__num">01</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Captación</span>
+                  <span class="paso__texto">Los paneles solares transforman la luz en electricidad.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="paso" type="button" data-paso="control" aria-pressed="false">
+                <span class="etiqueta paso__num">02</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Control</span>
+                  <span class="paso__texto">Un controlador regula la energía que llega a la bomba.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="paso" type="button" data-paso="bomba" aria-pressed="false">
+                <span class="etiqueta paso__num">03</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Bombeo</span>
+                  <span class="paso__texto">La bomba extrae el agua del pozo o la perforación.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="paso" type="button" data-paso="tanque" aria-pressed="false">
+                <span class="etiqueta paso__num">04</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Reserva</span>
+                  <span class="paso__texto">El tanque almacena el agua para bebederos o riego.</span>
+                </span>
+              </button>
+            </li>
+          </ol>
+
+          <p class="bombeo__nota">
+            Cada sistema se dimensiona según la profundidad, el caudal necesario y el uso del agua.
+          </p>
+          <a class="btn btn--sol" href="https://wa.me/542494514349" data-wa="bombeo">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+            Consultar por bombeo solar
+          </a>
+        </div>
+
+        <!-- Diagrama ilustrativo (no representa una obra específica) -->
+        <figure class="diagrama" data-revelar>
+          <svg viewBox="0 0 520 560" role="img" aria-labelledby="diagrama-titulo" data-diagrama>
+            <title id="diagrama-titulo">Esquema de un sistema de bombeo solar: paneles, controlador, bomba en el pozo y tanque de reserva.</title>
+            <defs>
+              <pattern id="p-suelo" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="10" class="d-trama"/>
+              </pattern>
+            </defs>
+
+            <!-- Suelo -->
+            <rect x="0" y="340" width="520" height="220" fill="url(#p-suelo)" class="d-suelo"/>
+            <line x1="0" y1="340" x2="520" y2="340" class="d-linea"/>
+
+            <!-- Sol -->
+            <g class="d-sol"><circle cx="70" cy="70" r="24"/><circle cx="70" cy="70" r="38" class="d-sol-anillo"/></g>
+
+            <!-- Cables (energía) -->
+            <path class="d-cable" d="M282 206 C318 222 330 248 330 280"/>
+            <path class="d-cable" d="M300 312 H226 V474"/>
+
+            <!-- Cañería (agua) -->
+            <path class="d-cano" d="M240 470 V300 H395 V170 H420"/>
+            <path class="d-cano" d="M475 232 V318"/>
+
+            <!-- 01 Paneles -->
+            <g class="d-parte" data-parte="paneles">
+              <line x1="205" y1="240" x2="205" y2="340" class="d-linea"/>
+              <polygon points="110,232 270,172 302,218 142,278" class="d-panel"/>
+              <path d="M150 217 L182 263 M190 202 L222 248 M230 187 L262 233 M126 255 L286 195" class="d-celdas"/>
+              <text x="110" y="310" class="d-label">01 PANELES</text>
+            </g>
+
+            <!-- 02 Control -->
+            <g class="d-parte" data-parte="control">
+              <rect x="300" y="280" width="60" height="44" rx="4" class="d-caja"/>
+              <text x="330" y="307" text-anchor="middle" class="d-label d-label--caja">CTRL</text>
+              <line x1="330" y1="324" x2="330" y2="340" class="d-linea"/>
+              <text x="300" y="270" class="d-label">02 CONTROL</text>
+            </g>
+
+            <!-- 03 Pozo y bomba -->
+            <g class="d-parte" data-parte="bomba">
+              <rect x="208" y="340" width="44" height="190" class="d-pozo"/>
+              <rect x="210" y="430" width="40" height="98" class="d-napa"/>
+              <rect x="218" y="470" width="28" height="38" rx="3" class="d-caja"/>
+              <text x="266" y="495" class="d-label">03 BOMBA</text>
+            </g>
+
+            <!-- 04 Tanque -->
+            <g class="d-parte" data-parte="tanque">
+              <line x1="430" y1="232" x2="430" y2="340" class="d-linea"/>
+              <line x1="492" y1="232" x2="492" y2="340" class="d-linea"/>
+              <rect x="420" y="140" width="82" height="92" rx="6" class="d-tanque"/>
+              <rect x="424" y="180" width="74" height="48" rx="3" class="d-agua"/>
+              <rect x="448" y="318" width="64" height="22" rx="2" class="d-tanque"/>
+              <text x="420" y="128" class="d-label">04 TANQUE</text>
+            </g>
+          </svg>
+          <figcaption class="etiqueta diagrama__pie">Esquema ilustrativo · no representa una obra específica</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================== OBRAS -->
+    <section class="seccion superficie-papel" id="obras" aria-labelledby="obras-titulo">
+      <div class="contenedor">
+        <header class="encabezado encabezado--fila" data-revelar>
+          <div>
+            <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Obras realizadas</p>
+            <h2 class="encabezado__titulo" id="obras-titulo">Proyectos reales, en la región.</h2>
+          </div>
+          <a class="enlace-accion" href="https://www.instagram.com/agrosolartandil/" target="_blank" rel="noopener">
+            Ver más en Instagram
+            <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-externo"/></svg>
+            <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+        </header>
+
+        <!-- Marcos vacíos: se completan con fotos reales autorizadas.
+             Cada <figure> lleva su foto, su alt descriptivo y la ficha confirmada. -->
+        <div class="obras" data-revelar>
+          <figure class="marco marco--obra obra--a">
+            <div class="marco__vacio"><span class="etiqueta">Obra 01</span><span class="marco__nota">Foto pendiente</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha a confirmar</span></figcaption>
+          </figure>
+          <figure class="marco marco--obra obra--b">
+            <div class="marco__vacio"><span class="etiqueta">Obra 02</span><span class="marco__nota">Foto pendiente</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha a confirmar</span></figcaption>
+          </figure>
+          <figure class="marco marco--obra obra--c">
+            <div class="marco__vacio"><span class="etiqueta">Obra 03</span><span class="marco__nota">Foto pendiente</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha a confirmar</span></figcaption>
+          </figure>
+          <figure class="marco marco--obra obra--d">
+            <div class="marco__vacio"><span class="etiqueta">Obra 04</span><span class="marco__nota">Foto pendiente</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha a confirmar</span></figcaption>
+          </figure>
+          <figure class="marco marco--obra obra--e">
+            <div class="marco__vacio"><span class="etiqueta">Obra 05</span><span class="marco__nota">Foto pendiente</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha a confirmar</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="obras__cierre" data-revelar>
+          <p>¿Tenés un proyecto parecido?</p>
+          <a class="btn btn--tinta" href="https://wa.me/542494514349" data-wa="proyectos">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+            Consultar un proyecto similar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== ARMÁ TU PROYECTO (avance) -->
+    <section class="seccion proyecto" id="proyecto" aria-labelledby="proyecto-titulo">
+      <div class="contenedor proyecto__grilla">
+        <header class="encabezado" data-revelar>
+          <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Armá tu proyecto</p>
+          <h2 class="encabezado__titulo" id="proyecto-titulo">Contanos tu caso en cinco pasos.</h2>
+          <p class="encabezado__bajada">
+            Respondé unas preguntas simples y le llegan al equipo técnico todos los datos
+            para orientarte. No es un presupuesto: es el primer paso para armarlo.
+          </p>
+        </header>
+
+        <div class="proyecto__panel" data-revelar>
+          <span class="estado-pendiente etiqueta">En desarrollo · próxima etapa del prototipo</span>
+          <ol class="proyecto__pasos" aria-label="Pasos previstos">
+            <li><span class="etiqueta">01</span> Tipo de proyecto</li>
+            <li><span class="etiqueta">02</span> Ubicación</li>
+            <li><span class="etiqueta">03</span> Consumo o uso del agua</li>
+            <li><span class="etiqueta">04</span> Necesidades</li>
+            <li><span class="etiqueta">05</span> Resumen y envío</li>
+          </ol>
+          <a class="btn btn--sol" href="https://wa.me/542494514349" data-wa="general">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+            Mientras tanto, consultá por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== NOSOTROS -->
+    <section class="seccion superficie-papel" id="nosotros" aria-labelledby="nosotros-titulo">
+      <div class="contenedor nosotros">
+        <div class="nosotros__dato" data-revelar>
+          <span class="nosotros__numero">+6</span>
+          <span class="etiqueta">años en el rubro</span>
+        </div>
+        <div class="nosotros__texto" data-revelar>
+          <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Nosotros</p>
+          <h2 class="encabezado__titulo" id="nosotros-titulo">Ingenieros y técnicos de campo, en Tandil.</h2>
+          <p class="encabezado__bajada">
+            Somos una empresa especializada en energías renovables. Desarrollamos cada
+            proyecto con ingenieros y técnicos de campo, con confianza y responsabilidad.
+          </p>
+        </div>
+        <figure class="marco marco--equipo" data-revelar>
+          <div class="marco__vacio"><span class="etiqueta">Foto del equipo</span><span class="marco__nota">Pendiente</span></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== CONTACTO / FOOTER -->
+  <footer class="footer" id="contacto">
+    <div class="contenedor">
+      <div class="footer__cta" data-revelar>
+        <h2 class="footer__titulo">Hablemos de tu proyecto.</h2>
+        <div class="footer__acciones">
+          <a class="btn btn--sol btn--grande" href="https://wa.me/542494514349" data-wa="general">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+            Escribinos por WhatsApp
+          </a>
+          <a class="btn btn--linea btn--grande" href="#proyecto">
+            Armá tu proyecto solar
+            <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <ul class="footer__datos">
+        <li>
+          <span class="etiqueta">WhatsApp y teléfono</span>
+          <a href="tel:+542494514349">+54 249 451-4349</a>
+        </li>
+        <li>
+          <span class="etiqueta">Email</span>
+          <a href="mailto:agrosolartandil@gmail.com">agrosolartandil@gmail.com</a>
+        </li>
+        <li>
+          <span class="etiqueta">Instagram</span>
+          <a href="https://www.instagram.com/agrosolartandil/" target="_blank" rel="noopener">@agrosolartandil<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        </li>
+        <li>
+          <span class="etiqueta">Ubicación</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pav%C3%B3n%2C+Tandil" target="_blank" rel="noopener">Pavón, Tandil<span class="sr-only"> (abre Google Maps)</span></a>
+        </li>
+      </ul>
+
+      <div class="footer__base">
+        <img class="footer__logo" src="assets/img/logo/agrosolar-negativo.png" alt="Agrosolar Energías Renovables" width="734" height="320" loading="lazy">
+        <p class="etiqueta footer__aviso">Propuesta de rediseño · prototipo no oficial · imagen de portada ilustrativa</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Íconos reutilizables (se usan con <use href="#id">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  </svg>
+
+  <script src="data/empresa.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
